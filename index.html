@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsanul Azim 2026</title>
+<meta name="claude:search" content="A 2026 year-in-review website for a mechanics PhD student, built like a research lab site: a 3D cover of a twisted NiTi bar, a short cinematic film of real-world uses, an animated video of twisted bars transforming, a schematic of a physics-informed neural network solver, the governing equations, an interactive hysteresis loop of the year's chapters, abandoned research ideas, scientific impact, publications and 2027 goals. White, steel blue and orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+/* VOICE research-lab site with a personal year-in-review thread, precise and warm
+   IDEA a lab website whose hero video and research figure are the year itself, told as a hysteresis loop
+   PICTURE cover banner of twisted bars + autoplaying video, then a PINN schematic and the interactive loop
+   COLOUR white ground, ink #0d1b2a, austenite blue #1f5fa8, martensite orange #e8590c
+   TYPE Archivo display + Inter text, KaTeX for equations
+   LAYOUT nav, full-bleed cover, video, research figure+text rows like a lab page; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1520);--ink:light-dark(#0d1b2a,#e8eef5);--soft:light-dark(#5b6b7c,#9fb0c2);--line:light-dark(#dfe5ec,#22313f);--blue:light-dark(#1f5fa8,#6aa6ee);--org:light-dark(#e8590c,#ff8a47);--panel:light-dark(#f3f6fa,#132130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:66ch;margin:0 0 24px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Archivo;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--org)}
+</style>
+<nav><div class="wrap"><b>Ehsanul Azim · 2026</b><a href="#research">Research</a><a href="#how">How it works</a><a href="#loop">The year</a><a href="#graveyard">Ideas I left</a><a href="#impact">Impact</a><a href="#pubs">Publications</a><a href="#next">2027</a></div></nav>
+
+<style>
+.cover{position:relative;min-height:min(82svh,720px);display:grid;align-items:center;background:#0b1826;color:#fff;overflow:hidden}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:brightness(1.12) saturate(1.1)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,34,.92) 0%,rgba(8,20,34,.75) 34%,rgba(8,20,34,0) 62%)}
+.cover .txt{position:relative;z-index:1;padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.cover .who{display:flex;gap:14px;align-items:center;margin-bottom:22px;font-size:14px;line-height:1.35;color:#dfe8f2}
+.cover .who img{width:64px;height:76px;object-fit:cover;border-radius:10px;border:2px solid #ff8a47}
+.cover h1{font-size:clamp(32px,4.6vw,56px);max-width:15ch;color:#fff}
+.cover p{font-size:clamp(16px,1.6vw,19px);max-width:40ch;margin:14px 0 0;color:#c7d3e0}
+.cover .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cover .tags span{border:1px solid #4a6482;border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe8f2;background:rgba(8,20,34,.5)}
+@media(max-width:700px){.cover{min-height:auto;align-items:end;padding-top:46vw}.cover .bg{object-position:60% 0}.cover::after{background:linear-gradient(180deg,rgba(8,20,34,0) 0%,rgba(8,20,34,.85) 45%,rgba(8,20,34,.97) 100%)}}
+</style>
+<header class="cover" aria-label="Cover">
+<img class="bg" src="cover.jpg" alt="A square NiTi bar twisted in torsion: orange martensite spreading from its flat faces, steel blue austenite at the corners and core">
+<div class="txt">
+<div class="who"><img src="portrait.jpg" alt="Ehsanul Azim"><span><b>Ehsanul Azim</b><br>PhD student, Engineering Science and Mechanics<br>Penn State</span></div>
+<h1>Twist a shape memory alloy and it remembers. So did my 2026.</h1>
+<p>Physics-informed machine learning of stress-induced martensitic transformation in NiTi under torsion.</p>
+<div class="tags"><span>Shape memory alloys</span><span>Physics-informed neural networks</span><span>Torsion</span><span>Finite elements</span></div>
+</div>
+</header>
+
+<style>
+.vid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2px 12px color-mix(in srgb,var(--blue) 22%,transparent);background:#000;display:block}
+.vwrap{position:relative}
+#snd,#snd2,#snd3{position:absolute;left:16px;bottom:64px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--org);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#snd[hidden],#snd2[hidden],#snd3[hidden]{display:none}
+.vid h2{font-size:clamp(24px,3vw,34px)}
+.vid p{margin:0 0 12px}
+.vid small{color:var(--soft)}
+@media(max-width:820px){.vid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="video"><div class="wrap vid">
+<div class="vwrap"><video id="yv" src="impact.mp4" poster="poster.jpg" controls autoplay muted loop playsinline></video><button id="snd" type="button">▶ Play with sound</button></div>
+<div><h2>Where this work lands</h2><p>A dental file bending through a curved root canal. A square NiTi bar twisting in a torsion machine. A damper under a steel column riding out a tremor. In every one, the metal changes phase inside, absorbs the energy, and comes back straight.</p><p>My question is what the shape of that bar does to the part you cannot see: the transformation inside, the loop, and the energy it absorbs. Turn the sound on.</p><small>Cinematic film, generated from a storyboard of my research; original score.</small></div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.res .fig{min-height:420px;border:2px solid var(--blue);border-radius:14px;background:var(--bg);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.res ul{padding-left:20px;margin:0}
+.res li{margin-bottom:8px}
+.q{font-family:Archivo;font-size:clamp(20px,2.3vw,26px);line-height:1.25;padding:16px 20px;border:2px solid var(--org);border-left:6px solid var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 25%,transparent);background:var(--panel);border-radius:0 12px 12px 0;margin:16px 0}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}.res .fig{min-height:360px}}
+</style>
+<section class="band" id="research" style="background:var(--panel)"><div class="wrap">
+<h2>Research</h2>
+<p class="lead">Superelastic NiTi recovers strains of several percent and absorbs energy through its stress hysteresis. Springs, torsional dampers and endodontic files all work in torsion, and many of them are not round.</p>
+<div class="res">
+<div class="fig" id="secFig" role="img" aria-label="Five equal-area cross-sections: circle, ellipse, square, rectangle, triangle, each shown with its transformed zone"></div>
+<div>
+<div class="q">How does the shape of the cross-section control stress-induced martensitic transformation, the hysteresis loop and the energy absorbed per cycle in a twisted NiTi bar?</div>
+<ul>
+<li><b>Why it is open.</b> For a round bar, shear strain grows with radius and the solution is exact. A non-circular section warps out of plane, so the circular solution does not carry over. Prior non-circular work covers loading only.</li>
+<li><b>Why you cannot just measure it.</b> A torsion test gives torque and twist. It cannot see the martensite inside a solid bar, and every shape needs its own specimen.</li>
+<li><b>What I do.</b> Solve the full loading–unloading loop for circle, ellipse, square, rectangle and triangle at equal area, at 40 to 70 °C, with a physics-informed neural network. Finite elements and exact solutions check every number.</li>
+<li><b>What comes out.</b> Design maps of onset torque, maximum superelastic twist and energy absorbed against shape and temperature, and a way to choose a section for a target torque and energy.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.schemv{max-width:960px;margin:0 auto}.schemv video{aspect-ratio:16/9;object-fit:cover}
+.capline{font-size:14px;color:var(--soft);margin:10px 0 0}.capline a{color:var(--blue)}
+.schem{margin:0;border:2px solid var(--blue);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent);border-radius:14px;background:#fff;padding:14px;overflow-x:auto}.schem img{display:block;width:100%;min-width:640px;height:auto}.expl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
+.steps4 div{display:flex;gap:12px;margin-bottom:14px;font-size:15px}
+.steps4 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-family:Archivo}
+@media(max-width:820px){.expl{grid-template-columns:minmax(0,1fr)}}
+.schem figcaption{font-size:14px;color:var(--soft);margin-top:10px;min-width:0;white-space:normal}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:18px;margin-top:28px}
+.eq{border:2px solid var(--blue);border-radius:14px;padding:18px 20px;background:var(--bg);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.eq:nth-child(3){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
+.eq b{display:block;font-family:Archivo;font-size:17px;margin-bottom:8px}
+.eq .m{overflow-x:auto;padding:6px 0;font-size:17px}
+.eq p{margin:8px 0 0;font-size:14.5px;color:var(--soft)}
+</style>
+<section class="band how" id="how"><div class="wrap">
+<h2>How the physics-informed solver works</h2>
+<p class="lead">First the whole pipeline in one animated diagram, then a 50-second walkthrough that runs a small live version of the solver on a square bar. No training data anywhere. The network's only job is to find the warping of the section. The physics does the rest: the material law turns warping into stress, and the loss is the energy of the bar. Minimising energy is solving the mechanics.</p>
+<div class="vwrap schemv"><video id="sv" src="canvas.mp4" poster="poster3.jpg" controls autoplay muted loop playsinline></video><button id="snd3" type="button">▶ Play with sound</button></div>
+<p class="capline">From the bar to the answer: the network learns only the warping; the physics turns it into stress, energy and torque. Zero training data. <a href="schematic.jpg">Still version of this diagram</a></p><div class="expl">
+<div class="vwrap"><video id="av" src="solver_explainer.mp4" poster="poster2.jpg" controls muted loop playsinline preload="metadata"></video><button id="snd2" type="button">▶ Play with sound</button></div>
+<div class="steps4">
+<div><b>1</b><span>Pick points inside the cross-section. The inputs are position, twist, temperature and shape. No data.</span></div>
+<div><b>2</b><span>A small network guesses the warping φ(x, y) at each point. Its first guess is wrong.</span></div>
+<div><b>3</b><span>Training lowers the energy of the bar. When the energy stops falling, the mechanics is solved. In the video the warping converges to the exact series solution within 3%.</span></div>
+<div><b>4</b><span>The material law turns strain into martensite on the flat faces first. Load and unload, and the torque–twist loop appears. Its area is the energy absorbed.</span></div>
+</div>
+</div>
+<div class="eqs">
+<div class="eq"><b>1. Kinematics of torsion</b><div class="m" data-tex="\gamma_{xz}=\theta\left(\frac{\partial \varphi}{\partial x}-y\right),\qquad \gamma_{yz}=\theta\left(\frac{\partial \varphi}{\partial y}+x\right)"></div><p>Twist rate θ and the warping function φ(x, y) give the two shear strains. For a circle φ = 0. For any other shape the network learns φ.</p></div>
+<div class="eq"><b>2. Material law (Souza–Auricchio)</b><div class="m" data-tex="\boldsymbol{\tau}=G\,(\boldsymbol{\gamma}-\boldsymbol{\gamma}^{tr}),\qquad \|\boldsymbol{\gamma}^{tr}\|\le \gamma_L"></div><div class="m" data-tex="\mathbf{X}=\boldsymbol{\tau}-\big[\tau_0(T)+h\,\|\boldsymbol{\gamma}^{tr}\|\big]\frac{\boldsymbol{\gamma}^{tr}}{\|\boldsymbol{\gamma}^{tr}\|},\qquad \|\mathbf{X}\|\le R"></div><p>Stress equals shear modulus times elastic strain. The transformation strain γ<sup>tr</sup> grows once the driving force X reaches the radius R, saturates at γ<sub>L</sub>, and the onset stress τ₀ rises with temperature (Clausius–Clapeyron). This is what makes the loop.</p></div>
+<div class="eq"><b>3. The loss is the energy</b><div class="m" data-tex="\mathcal{L}(\mathbf{w})=\int_A\Big[\tfrac{G}{2}\|\boldsymbol{\gamma}-\boldsymbol{\gamma}^{tr}\|^2+\Psi_{tr}+D\Big]\,dA"></div><p>Stored elastic energy, transformation energy and dissipation D over the section. Its minimiser satisfies equilibrium, so no data and no residual of a PDE are needed. Each twist step starts from the last converged state, which is how history enters.</p></div>
+<div class="eq"><b>4. What we read off</b><div class="m" data-tex="M(\theta)=\int_A\big(x\,\tau_{yz}-y\,\tau_{xz}\big)\,dA,\qquad W_{cyc}=\oint M\,d\theta"></div><p>Torque at each twist, and the area of the loop is the energy absorbed per cycle. Checked against exact solutions to 0.5–1% and against COMSOL to 1% in torque and 2% in loop area.</p></div>
+</div>
+</div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:8px;align-items:stretch}
+.loopfig{min-height:480px;border:2px solid var(--blue);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent);border-radius:14px;background:var(--bg)}
+.card{background:var(--bg);border:3px solid var(--org);box-shadow:0 4px 18px color-mix(in srgb,var(--org) 30%,transparent);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card .when{color:var(--org);font-weight:600;font-size:15px}
+.card h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 10px}
+.card p{margin:0 0 12px}
+.card .phase{font-size:14px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.steps{display:flex;gap:10px;margin-top:14px}
+.steps button{min-height:44px;flex:1;border:2px solid var(--blue);background:var(--bg);color:var(--ink);border-radius:10px}
+.steps button:hover{border-color:var(--org)}
+.dot{cursor:pointer}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.loopfig{min-height:340px}}
+</style>
+<section class="band" id="loop" style="background:var(--panel)"><div class="wrap">
+<h2>My year, drawn as a hysteresis loop</h2>
+<p class="lead">Going up the loop is loading: ideas piling on. The flat stretch is the phase change, where most of the chaos happened. Coming down is the year settling into one question. Click a point, or use the arrow keys.</p>
+<div class="stage">
+<div class="fig loopfig" id="loopFig" role="img" aria-label="Hysteresis loop with ten points, one for each chapter of 2026"></div>
+<div class="card" aria-live="polite">
+<div class="when" id="cWhen"></div>
+<h3 id="cTitle"></h3>
+<p id="cText"></p>
+<div class="phase" id="cPhase"></div>
+<div class="steps"><button id="prev">← Earlier</button><button id="next">Later →</button></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.graves{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.grave{border:2px solid var(--blue);border-radius:14px;padding:18px;background:var(--bg);position:relative;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.grave svg{width:56px;height:56px;display:block;margin-bottom:10px}
+.grave .tag{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue)}
+.grave.win .tag{background:var(--org);color:#fff}
+.grave small{color:var(--soft);font-size:13px}
+.grave h3{font-size:19px;margin:4px 0 8px}
+.grave p{margin:0;font-size:15px;color:var(--soft)}
+.grave.win{border:3px solid var(--org);background:color-mix(in srgb,var(--org) 8%,var(--bg));box-shadow:0 4px 18px color-mix(in srgb,var(--org) 35%,transparent)}
+.grave.win p{color:var(--ink)}
+</style>
+<section class="band" id="graveyard"><div class="wrap">
+<h2>Ten problem statements. One survived.</h2>
+<p class="lead">My advisor gave me one topic: machine learning for shape memory alloys. Finding the actual question took most of the year. Every card below was a real problem statement I drafted and defended to myself. Each one taught me something the next one needed.</p>
+<div class="graves" id="graves"></div>
+</div></section>
+
+<style>
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.imp div{background:var(--bg);border:2px solid var(--blue);border-radius:14px;padding:20px;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.imp div:first-child{border:3px solid var(--org);box-shadow:0 4px 18px color-mix(in srgb,var(--org) 35%,transparent);background:color-mix(in srgb,var(--org) 6%,var(--bg))}
+.imp svg{width:64px;height:64px;display:block;margin-bottom:10px}
+.imp h3{font-size:19px;margin-bottom:6px}
+.imp p{margin:0;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:28px}
+.nums div{background:var(--bg);padding:20px;border:2px solid var(--blue);border-radius:14px;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.nums div:nth-child(2){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
+.nums b{display:block;font-family:Archivo;font-size:clamp(36px,4.5vw,52px);line-height:1;color:var(--blue)}
+.nums div:nth-child(2) b{color:var(--org)}
+.nums span{display:block;margin-top:8px;font-size:14.5px}
+</style>
+<section class="band" id="impact" style="background:var(--panel)"><div class="wrap">
+<h2>Why it matters</h2>
+<p class="lead">Scientific impact first, then engineering.</p>
+<div class="imp">
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M12 40 Q32 6 52 40" fill="none" stroke="var(--org)" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="var(--org)"/></svg><h3>A gap in mechanics</h3><p>How a transformation front moves through a warping, non-circular section, saturates and reverses on unloading has not been worked out. Loading-only studies exist. The loop does not.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="6" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M8 40 L22 28 L34 36 L56 18" fill="none" stroke="var(--org)" stroke-width="4"/></svg><h3>Design maps that do not exist</h3><p>Onset torque, maximum superelastic twist and energy absorbed, against shape, temperature and twist amplitude. Today a designer picks a section by habit, not by these numbers.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50 C20 20 44 20 54 50" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="20" cy="30" r="4" fill="var(--org)"/><circle cx="32" cy="24" r="4" fill="var(--org)"/><circle cx="44" cy="30" r="4" fill="var(--org)"/><path d="M20 30 L32 24 L44 30" stroke="var(--org)" stroke-width="2"/></svg><h3>A network that gives more than a number</h3><p>One trained network is a smooth function of material constants, temperature and shape. Its derivatives tell which constants a torsion test can identify, and let you design a section for a target torque and energy. Finite elements check every claim.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 54 L14 14 L50 14" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M14 14 L24 34 L36 22 L50 50" fill="none" stroke="var(--org)" stroke-width="4"/></svg><h3>Where it lands</h3><p>Helical springs, torsional dampers, seismic devices and the square and triangular NiTi files used in dentistry. Anything twisted, superelastic and not round.</p></div>
+</div>
+<div class="nums">
+<div><b>2</b><span>papers out in 2026: <i>Mechanics of Materials</i> (first author) and a review in <i>Journal of Materials Science</i></span></div>
+<div><b>10</b><span>research problems written up and set aside before this one</span></div>
+<div><b>5</b><span>cross-section shapes compared at equal area</span></div>
+<div><b>0.2%</b><span>error of my first finite element code on the full superelastic loop of a round bar</span></div>
+<div><b>0</b><span>training data points. The physics is the data.</span></div>
+</div>
+</div></section>
+
+<style>
+.pubs ol{padding-left:22px;margin:0}
+.pubs li{margin-bottom:12px}
+.pubs a{color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:36px;margin-top:36px}
+.two ul{margin:0;padding-left:20px}
+.two li{margin-bottom:10px}
+.photo{width:100%;max-width:420px;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent);display:block;margin:0 0 18px}
+blockquote{margin:0 0 14px;padding:18px 22px;border:2px solid var(--org);border-left:6px solid var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 25%,transparent);background:var(--panel);border-radius:0 12px 12px 0;font-size:18px}
+</style>
+<section class="band pubs" id="pubs"><div class="wrap">
+<h2>Publications this year</h2>
+<ol>
+<li>E. Azim, M. R. Islam, "Distinct regimes of mechanical reinforcement in lattice network-based interpenetrating phase composites," <i>Mechanics of Materials</i>, 2026. <a href="https://doi.org/10.1016/j.mechmat.2026.105640">doi:10.1016/j.mechmat.2026.105640</a></li>
+<li>M. A. S. Anik, E. Azim, G. I. Zapata, M. R. Islam, "Review: Mechanics of mycelium materials," <i>Journal of Materials Science</i>, 2026. <a href="https://doi.org/10.1007/s10853-026-13104-0">doi:10.1007/s10853-026-13104-0</a></li>
+<li>Under review: "Additive manufacturing of titanium alloy: in-depth review of the processing, microstructure, defects, and mechanical properties," with M. T. Hasan and others.</li>
+</ol>
+<div class="two">
+<div>
+<h2 style="font-size:28px">Outside the research</h2>
+<img class="photo" src="egsc.jpg" alt="EGSC 2026–2027 committee poster, Penn State, with Ehsanul Azim as CERS Co-Chair, Industry Relations">
+<ul>
+<li><b>Teaching.</b> TA for EMCH 315 in spring. In fall, leading EMCH 316 lab sections and grading their reports, so students learn to trust their own data.</li>
+<li><b>Leadership.</b> Elected CERS Co-Chair for Industry Relations on Penn State's Engineering Graduate Student Council for 2026–27.</li>
+<li><b>Reviewing.</b> Journal reviewer for <i>Progress in Additive Manufacturing</i>.</li>
+<li><b>Classes.</b> Solid mechanics, math methods and the ESM seminar. My solid mechanics project asked: can an AI solve elasticity while violating physics?</li>
+</ul>
+</div>
+<div>
+<h2 style="font-size:28px">What 2026 taught me</h2>
+<blockquote>"Model A improves model B" is development, not research. A research problem is something nobody knows yet.</blockquote>
+<p>A tool can never be the problem. The neural network is how I answer my question, not the reason for it.</p>
+<p>And the honest one: the hardest part of a PhD is not solving the problem. It is finding the right one.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.next{background:var(--ink);color:var(--bg)}
+.next h2{color:var(--bg)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:20px}
+.goals div{border:2px solid var(--org);border-radius:14px;padding:18px;box-shadow:0 2px 14px color-mix(in srgb,var(--org) 30%,transparent)}
+.goals b{display:block;font-family:Archivo;font-size:20px;color:var(--org);margin-bottom:4px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer a{color:var(--blue)}
+</style>
+<section class="band next" id="next"><div class="wrap">
+<h2>Unloading into 2027</h2>
+<div class="goals">
+<div><b>Spring 2027</b>Take the ESM PhD qualifying exam.</div>
+<div><b>The solver</b>Write the energy-based neural network solver and check it shape by shape against finite elements.</div>
+<div><b>Python</b>Learn it from zero. I came into this year knowing only C and MATLAB.</div>
+<div><b>Papers</b>First results on the shape effect, written up.</div>
+</div>
+</div></section>
+<footer class="wrap">Ehsanul Azim · PhD student, Engineering Science and Mechanics, Penn State · <a href="https://sites.google.com/view/ehsanulazim">website</a> · <a href="https://scholar.google.com/citations?user=ynEXtUkAAAAJ">Google Scholar</a> · ema6036@psu.edu</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+// video sound
+const yv=document.getElementById('yv'),snd=document.getElementById('snd');
+const wire=(v,b)=>{b.onclick=()=>{v.muted=false;v.currentTime=0;v.volume=1;v.play().catch(()=>{});b.hidden=true};v.addEventListener('volumechange',()=>{if(!v.muted)b.hidden=true})};
+wire(yv,snd);wire(document.getElementById('av'),document.getElementById('snd2'));wire(document.getElementById('sv'),document.getElementById('snd3'));
+// equations
+document.querySelectorAll('[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:true,throwOnError:false})}catch(e){el.textContent=el.dataset.tex}});
+
+// section figure: five equal-area shapes with transformed zone
+const sf=document.getElementById('secFig');
+const poly=(n,cx,cy,R,rot)=>Array.from({length:n},(_,k)=>{const a=rot+k*2*Math.PI/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+const drawSec=()=>{const W=sf.clientWidth,H=sf.clientHeight,cols=W<520?2:3,rows=W<520?3:2,cw=W/cols,ch=(H-30)/rows,R=Math.min(cw,ch)*.33;
+const sh=[['circle',0],['ellipse 2:1',0],['square',4],['rectangle 2:1',0],['triangle',3]];let s='<defs>';let body='';
+sh.forEach((o,i)=>{const cx=cw*(i%cols)+cw/2,cy=ch*Math.floor(i/cols)+ch/2+10;let outline,clip;
+if(o[0]=='circle'){clip=`<circle cx="${cx}" cy="${cy}" r="${R}"/>`;outline=clip.replace('/>',' fill="none" stroke="var(--ink)" stroke-width="2"/>')}
+else if(o[0]=='ellipse 2:1'){clip=`<ellipse cx="${cx}" cy="${cy}" rx="${R*1.41}" ry="${R*.71}"/>`;outline=clip.replace('/>',' fill="none" stroke="var(--ink)" stroke-width="2"/>')}
+else if(o[0]=='rectangle 2:1'){const a=R*1.25;clip=`<rect x="${cx-a}" y="${cy-a/2}" width="${2*a}" height="${a}"/>`;outline=clip.replace('/>',' fill="none" stroke="var(--ink)" stroke-width="2"/>')}
+else{const r=o[1]==4?R*1.25:R*1.5,pts=poly(o[1],cx,cy+(o[1]==3?r*.18:0),r,o[1]==4?Math.PI/4:-Math.PI/2).map(p=>p.join(',')).join(' ');clip=`<polygon points="${pts}"/>`;outline=`<polygon points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2"/>`}
+s+=`<clipPath id="c${i}">${clip}</clipPath>`;
+const core=o[0]=='circle'?`<circle cx="${cx}" cy="${cy}" r="${R*.55}" fill="var(--blue)"/>`:o[0]=='ellipse 2:1'?`<ellipse cx="${cx}" cy="${cy}" rx="${R*.95}" ry="${R*.38}" fill="var(--blue)"/>`:o[0]=='rectangle 2:1'?`<rect x="${cx-R*.9}" y="${cy-R*.3}" width="${R*1.8}" height="${R*.6}" rx="${R*.2}" fill="var(--blue)"/>`:o[1]==4?`<rect x="${cx-R*.55}" y="${cy-R*.55}" width="${R*1.1}" height="${R*1.1}" rx="${R*.25}" fill="var(--blue)"/>`:`<circle cx="${cx}" cy="${cy+R*.2}" r="${R*.5}" fill="var(--blue)"/>`;
+let corners='';if(o[1]){const r=o[1]==4?R*1.25:R*1.5;poly(o[1],cx,cy+(o[1]==3?r*.18:0),r,o[1]==4?Math.PI/4:-Math.PI/2).forEach(p=>{corners+=`<circle cx="${p[0]}" cy="${p[1]}" r="${R*(o[1]==3?.62:.42)}" fill="var(--blue)"/>`})}
+if(o[0]=='rectangle 2:1'){const a=R*1.25;[[cx-a,cy-a/2],[cx+a,cy-a/2],[cx-a,cy+a/2],[cx+a,cy+a/2]].forEach(p=>{corners+=`<circle cx="${p[0]}" cy="${p[1]}" r="${R*.32}" fill="var(--blue)"/>`})}
+body+=`<g clip-path="url(#c${i})"><rect x="${cx-2*R}" y="${cy-2*R}" width="${4*R}" height="${4*R}" fill="var(--org)"/>${core}${corners}</g>${outline}<text x="${cx}" y="${cy+ch/2-4}" text-anchor="middle" style="fill:var(--ink)">${o[0]}</text>`});
+const lx=cw*(5%cols)+cw/2,ly=ch*Math.floor(5/cols)+ch/2+10;
+if(cols==3)body+=`<g><rect x="${lx-70}" y="${ly-30}" width="14" height="14" fill="var(--org)"/><text x="${lx-50}" y="${ly-18}">martensite</text><rect x="${lx-70}" y="${ly-4}" width="14" height="14" fill="var(--blue)"/><text x="${lx-50}" y="${ly+8}">austenite</text><text x="${lx-70}" y="${ly+36}" style="font-size:12px">equal area, sketch</text></g>`;
+sf.innerHTML=`<svg>${s}</defs>${body}</svg>`};
+const ro0=new ResizeObserver(drawSec);ro0.observe(sf);
+
+// year loop
+const chapters=[
+{w:"Spring 2026",t:"Back in front of the class",x:"Second semester as a TA for EMCH 315. Two papers came out this year: my first-author paper on lattice network composites in Mechanics of Materials, and a review of mycelium materials in the Journal of Materials Science.",p:"Elastic loading. Everything still feels recoverable."},
+{w:"2026",t:"A new hat",x:"Elected CERS Co-Chair for Industry Relations on the Engineering Graduate Student Council for 2026–27. Career fair outreach, sponsors, workshops, and a lot of flyers.",p:"Load rising."},
+{w:"Late August",t:"Problem first, method second",x:"My advisor pushed back: my plan was about validating a method, not answering a question. Every problem now had to start from what we don't know about shape memory alloys.",p:"Approaching the onset stress."},
+{w:"September",t:"Fatigue, DIC, and an MTS frame",x:"Drafted a fatigue life problem statement and a DIC plus machine learning one. Learned the lab's DIC and MTS workflow from theory to stress-strain curve.",p:"Transformation starts. Things begin to change shape."},
+{w:"October",t:"An 8-stage framework",x:"My advisor gave me a stage-by-stage path from topic to problem statement. I also turned my literature review on property-oriented SMA engineering into a conference talk, and sketched a catalytic thin film idea on paper.",p:"On the plateau. Big strain, little progress you can see."},
+{w:"November",t:"Muscles that get tired",x:"A whole plan around shape memory alloy soft actuators for robot-assisted manufacturing. A committee deck, a poster, a three-minute thesis.",p:"Deep in the plateau."},
+{w:"Early December",t:"Too big. Let it go.",x:"The actuator plan needed experiments my lab cannot run and read more like a company roadmap than a science question. I set it aside.",p:"Peak load. Time to unload."},
+{w:"December 3–4",t:"Back to fundamentals",x:"One topic only, fully computational. Modeling the stress-induced martensitic transformation itself, with the network as the solver and finite elements as the referee.",p:"Elastic unloading."},
+{w:"December 5",t:"The question",x:"How does cross-section shape control stress-induced martensitic transformation in NiTi bars under torsion? My first MATLAB finite element code matched the exact circular bar loop within 0.2%.",p:"Reverse transformation. The strain comes back."},
+{w:"December 10",t:"Back at zero, but different",x:"A thesis outline, a three-page problem statement and four testable hypotheses. Same person as January, with one clear question and a lot of energy absorbed.",p:"Loop closed. The energy absorbed is what I learned."}];
+const graves=[
+["Aug–Sep","Which damage variable governs fatigue?","Dissipated vs stored energy. Needed a cycle-to-failure dataset we would have to generate ourselves."],
+["Sep","DIC meets machine learning","Full-field strain and temperature to identify SMA constitutive models."],
+["Oct","Catalytic film on a NiTi substrate","How does surface strain follow bulk strain during recovery? Born on a hand sketch."],
+["Fall","Clausius–Clapeyron and critical stress","One of the candidates I put through my advisor's prior-art test."],
+["Fall","Is it the material or the heat?","Another candidate on critical stress. Set aside."],
+["Fall","Residual strain with a thermodynamic network","A candidate on what stays behind after cycling."],
+["Fall","Recovery stress and its three limits","A candidate on how much force a constrained SMA can give back."],
+["Fall","Heterogeneity in printed NiTi","A candidate on critical stress in additively manufactured NiTi."],
+["Nov","Muscles that get tired","Soft actuator life for robot-assisted manufacturing. Too big for one year and needed experiments my lab cannot run."],
+["Dec","Cross-section shape in NiTi torsion","The one that stayed. Fully computational, one topic, four testable hypotheses."]];
+const icons=["<path d=\"M6 40 C14 10 42 10 50 40\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\"/><path d=\"M6 40 C14 22 42 22 50 40\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" opacity=\".5\"/><path d=\"M28 12 l3 8 -5 6 4 9 -3 8\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"3\" stroke-linejoin=\"round\"/>", "<rect x=\"6\" y=\"10\" width=\"44\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\"/><g fill=\"var(--blue)\"><circle cx=\"14\" cy=\"18\" r=\"2\"/><circle cx=\"24\" cy=\"22\" r=\"2\"/><circle cx=\"36\" cy=\"16\" r=\"2\"/><circle cx=\"43\" cy=\"28\" r=\"2\"/><circle cx=\"18\" cy=\"34\" r=\"2\"/><circle cx=\"30\" cy=\"30\" r=\"2\"/><circle cx=\"40\" cy=\"38\" r=\"2\"/></g><path d=\"M12 40 L28 26 L44 24\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"3\"/>", "<rect x=\"6\" y=\"30\" width=\"44\" height=\"16\" rx=\"3\" fill=\"var(--blue)\"/><rect x=\"6\" y=\"24\" width=\"44\" height=\"6\" fill=\"var(--org)\"/><path d=\"M14 16 l0 6 M28 14 l0 8 M42 16 l0 6\" stroke=\"var(--org)\" stroke-width=\"3\"/>", "<path d=\"M8 46 L8 8 M8 46 L50 46\" stroke=\"var(--blue)\" stroke-width=\"3\"/><path d=\"M12 40 L46 14\" stroke=\"var(--org)\" stroke-width=\"3.5\"/><circle cx=\"29\" cy=\"27\" r=\"4\" fill=\"var(--org)\"/>", "<rect x=\"10\" y=\"8\" width=\"10\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\"/><rect x=\"13\" y=\"20\" width=\"4\" height=\"18\" fill=\"var(--org)\"/><circle cx=\"15\" cy=\"42\" r=\"6\" fill=\"var(--org)\"/><rect x=\"28\" y=\"20\" width=\"22\" height=\"12\" rx=\"2\" fill=\"var(--blue)\"/><path d=\"M33 12 q2 4 0 8 M41 12 q2 4 0 8\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"2.5\"/>", "<path d=\"M6 46 L6 8 M6 46 L50 46\" stroke=\"var(--blue)\" stroke-width=\"3\"/><path d=\"M6 46 L26 14 L46 10\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"3\"/><path d=\"M46 10 L30 30 L18 46\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\"/><path d=\"M6 46 L18 46\" stroke=\"var(--org)\" stroke-width=\"5\"/>", "<rect x=\"6\" y=\"20\" width=\"8\" height=\"18\" fill=\"var(--blue)\"/><rect x=\"42\" y=\"20\" width=\"8\" height=\"18\" fill=\"var(--blue)\"/><rect x=\"14\" y=\"26\" width=\"28\" height=\"6\" fill=\"var(--org)\"/><path d=\"M20 14 L36 14\" stroke=\"var(--org)\" stroke-width=\"3\"/><path d=\"M22 10 l-4 4 4 4 M34 10 l4 4 -4 4\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"3\"/>", "<path d=\"M8 44 h40 M8 36 h40 M8 28 h40 M8 20 h40\" stroke=\"var(--blue)\" stroke-width=\"4\"/><g fill=\"var(--org)\"><circle cx=\"16\" cy=\"24\" r=\"2.5\"/><circle cx=\"34\" cy=\"32\" r=\"2.5\"/><circle cx=\"24\" cy=\"40\" r=\"2.5\"/><circle cx=\"42\" cy=\"22\" r=\"2.5\"/></g><path d=\"M20 8 l8 8 8 -8\" fill=\"none\" stroke=\"var(--org)\" stroke-width=\"3\"/>", "<path d=\"M8 36 C10 18 24 10 36 12 C46 14 50 26 44 34 C36 44 18 44 8 36 Z\" fill=\"var(--org)\"/><path d=\"M14 30 C20 24 30 22 38 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".8\"/><path d=\"M6 36 L2 26 M50 30 L54 20\" stroke=\"var(--blue)\" stroke-width=\"3\"/>", "<path d=\"M8 20 L8 36 L22 44 L22 28 Z\" fill=\"var(--blue)\"/><path d=\"M8 20 L22 12 L36 20 L22 28 Z\" fill=\"var(--org)\"/><path d=\"M22 28 L36 20 L36 36 L22 44 Z\" fill=\"var(--org)\" opacity=\".8\"/><path d=\"M36 20 L50 12 M36 36 L50 28\" stroke=\"var(--blue)\" stroke-width=\"3\"/><path d=\"M40 8 a10 10 0 0 1 10 8\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\"/>"];
+document.getElementById('graves').innerHTML=graves.map((g,i)=>`<div class="grave${i==graves.length-1?' win':''}"><svg viewBox="0 0 56 56" aria-hidden="true">${icons[i]}</svg><small>${g[0]}${i==graves.length-1?' · the keeper':''}</small><h3>${g[1]}</h3><p>${g[2]}</p><span class="tag">${i==graves.length-1?'Kept':'Set aside'}</span></div>`).join('');
+const P=[[0,0],[.22,.52],[.3,.6],[.86,.72],[1,.86],[.9,.62],[.78,.36],[.7,.3],[.22,.2],[.12,.17],[0,0]];
+const seg=[];let L=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);L+=d}
+const at=f=>{let r=f*L;for(let i=0;i<seg.length;i++){if(r<=seg[i]){const k=r/seg[i];return[P[i][0]+k*(P[i+1][0]-P[i][0]),P[i][1]+k*(P[i+1][1]-P[i][1])]}r-=seg[i]}return P[P.length-1]};
+const fr=[.12,.22,.3,.4,.52,.62,.7,.78,.86,.96];
+let cur=chapters.length-1;
+const lf=document.getElementById('loopFig');
+const drawLoop=()=>{const W=lf.clientWidth,H=lf.clientHeight,sm=W<520,m={l:sm?44:64,r:28,t:30,b:sm?56:62},iw=W-m.l-m.r,ih=H-m.t-m.b;
+const X=x=>m.l+x*iw,Y=y=>m.t+ih-y*ih;
+const path=P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+const up=P.slice(0,5).map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
+const AX='var(--ink)',LS=sm?'13px':'15px';
+let s=`<path d="${path} Z" fill="color-mix(in srgb,var(--org) 9%,transparent)" stroke="none"/>`;
+// axes with arrowheads
+s+=`<line x1="${m.l}" y1="${Y(0)}" x2="${W-m.r+6}" y2="${Y(0)}" stroke="${AX}" stroke-width="2.5"/><path d="M${W-m.r+6} ${Y(0)} l-11 -6 v12 z" fill="${AX}"/>`;
+s+=`<line x1="${m.l}" y1="${Y(0)}" x2="${m.l}" y2="${m.t-8}" stroke="${AX}" stroke-width="2.5"/><path d="M${m.l} ${m.t-10} l-6 11 h12 z" fill="${AX}"/>`;
+// ticks: Jan / Dec on x, low/high on y
+[['Jan',0.02],['2026 →',0.5],['Dec',0.98]].forEach(([t,f])=>{s+=`<text x="${X(f)}" y="${Y(0)+22}" text-anchor="middle" style="fill:${AX};font-size:${LS};font-weight:600">${t}</text>`});
+s+=`<text x="${W/2+m.l/2}" y="${H-8}" text-anchor="middle" style="fill:${AX};font-size:${LS};font-weight:700">Twist = time through the year</text>`;
+s+=`<text transform="translate(${sm?14:20} ${m.t+ih/2}) rotate(-90)" text-anchor="middle" style="fill:${AX};font-size:${LS};font-weight:700">Torque = how much was going on</text>`;
+s+=`<path d="${path}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/><path d="${up}" fill="none" stroke="var(--org)" stroke-width="3.5" stroke-linejoin="round"/>`;
+if(!sm){s+=`<text x="${X(.55)}" y="${Y(.72)-16}" text-anchor="middle" style="fill:var(--org);font-size:15px;font-weight:700">Loading: ideas pile up</text><text x="${X(.6)}" y="${Y(.3)+34}" text-anchor="middle" style="fill:var(--blue);font-size:15px;font-weight:700">Unloading: one question</text><text x="${X(.55)}" y="${Y(.47)}" text-anchor="middle" style="fill:${AX};font-size:15px;font-weight:700">Energy absorbed = what I learned</text>`}
+fr.forEach((f,i)=>{const p=at(f),on=i==cur;s+=`<g class="dot" data-i="${i}" tabindex="0" role="button" aria-label="${chapters[i].w}: ${chapters[i].t}"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="22" fill="transparent"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${on?12:8}" fill="${on?'var(--org)':'var(--bg)'}" stroke="${f<.62?'var(--org)':'var(--blue)'}" stroke-width="3"/>${on?`<text x="${X(p[0])}" y="${Y(p[1])+(f<.62?-19:30)}" text-anchor="middle" style="fill:${AX};font-size:15px;font-weight:700">${i+1}</text>`:''}</g>`});
+lf.innerHTML=`<svg>${s}</svg>`;
+lf.querySelectorAll('.dot').forEach(g=>{g.onclick=()=>show(+g.dataset.i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(+g.dataset.i)}}})};
+const show=i=>{cur=Math.max(0,Math.min(chapters.length-1,i));const c=chapters[cur];
+document.getElementById('cWhen').textContent=`${cur+1} of ${chapters.length} · ${c.w}`;document.getElementById('cTitle').textContent=c.t;document.getElementById('cText').textContent=c.x;document.getElementById('cPhase').textContent=c.p;drawLoop()};
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+const ro1=new ResizeObserver(drawLoop);ro1.observe(lf);show(cur);
+}
+</script>
+</body>
+</html>
