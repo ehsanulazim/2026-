@@ -42,7 +42,7 @@ nav b{font-family:Archivo;font-size:18px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
 nav a:hover{color:var(--org)}
 </style>
-<nav><div class="wrap"><b>Ehsanul Azim · 2026</b><a href="#research">Research</a><a href="#how">How it works</a><a href="#loop">The year</a><a href="#graveyard">Ideas I left</a><a href="#impact">Impact</a><a href="#pubs">Publications</a><a href="#next">2027</a></div></nav>
+<nav><div class="wrap"><b>Ehsanul Azim · 2026</b><a href="#research">Research</a><a href="#how">How it works</a><a href="#loop">The year</a><a href="#graveyard">Ideas I left</a><a href="#impact">Impact</a><a href="#award">Recognition</a><a href="#pubs">Publications</a><a href="#next">2027</a></div></nav>
 
 <style>
 .cover{position:relative;min-height:min(82svh,720px);display:grid;align-items:center;background:#0b1826;color:#fff;overflow:hidden}
@@ -234,6 +234,54 @@ video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2p
 .photo{width:100%;max-width:420px;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent);display:block;margin:0 0 18px}
 blockquote{margin:0 0 14px;padding:18px 22px;border:2px solid var(--org);border-left:6px solid var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 25%,transparent);background:var(--panel);border-radius:0 12px 12px 0;font-size:18px}
 </style>
+
+<style>
+.award{background:linear-gradient(180deg,color-mix(in srgb,var(--org) 10%,var(--bg)),var(--bg))}
+.aw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:32px;align-items:stretch}
+.medal{border:3px solid var(--org);border-radius:18px;background:var(--bg);padding:26px;justify-content:center;box-shadow:0 6px 24px color-mix(in srgb,var(--org) 35%,transparent);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.medal svg.ribbon{width:84px;height:84px}
+.medal .amt{font-family:Archivo;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--org);font-weight:800}
+.medal h3{font-size:clamp(22px,2.4vw,28px)}
+.medal .by{color:var(--soft);font-size:15px}
+.medal blockquote{margin:6px 0 0;font-size:16px;border-left-width:5px}
+.medal .stamp{position:absolute;right:-18px;top:-18px;width:120px;height:120px;border-radius:50%;border:2px dashed var(--org);opacity:.35}
+.path{display:grid;grid-template-rows:auto auto auto;gap:14px}
+.path>div{border:2px solid var(--blue);border-radius:14px;background:var(--bg);padding:18px 20px;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.path>div:last-child{border-color:var(--org);box-shadow:0 4px 18px color-mix(in srgb,var(--org) 30%,transparent)}
+.path b.n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Archivo;font-size:20px}
+.path>div:last-child b.n{background:var(--org)}
+.path h3{font-size:19px;margin-bottom:4px}
+.path p{margin:0;font-size:15px}
+.path ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.awphoto{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center}
+.awphoto img{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
+.awphoto p{margin:0 0 10px}
+@media(max-width:820px){.aw,.awphoto{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band award" id="award"><div class="wrap">
+<h2>Recognised by Penn State</h2>
+<p class="lead">Research was one half of the year. The other half was building things for other graduate students, and in December the university noticed.</p>
+<div class="aw">
+<div class="medal">
+<span class="stamp"></span>
+<svg class="ribbon" viewBox="0 0 84 84" aria-hidden="true"><path d="M26 4 L42 30 L58 4 L68 4 L46 40 L38 40 L16 4 Z" fill="var(--blue)"/><circle cx="42" cy="56" r="24" fill="var(--org)"/><circle cx="42" cy="56" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M42 44 l3.6 7.3 8 1.2 -5.8 5.6 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.6 8 -1.2 z" fill="#fff"/></svg>
+<div class="amt">$1,000</div>
+<h3>Student Leader Scholarship</h3>
+<div class="by">Penn State Student Affairs · Student Engagement Programs · December 15, 2026</div>
+<p>Awarded by the Student Leader Scholarship Committee, which weighed my contributions to my organisation and to the Penn State community. Funded by alumni and friends of the University who want to make a difference for students.</p>
+<blockquote>Selected for contributions to the Engineering Graduate Student Council and the Penn State community.</blockquote>
+</div>
+<div class="path">
+<div><b class="n">1</b><div><h3>Leadership</h3><p>Elected CERS Co-Chair for Industry Relations on the Engineering Graduate Student Council, 2026–27, the body that speaks for every engineering graduate student at Penn State. My job: bring industry to the College of Engineering Research Symposium and to grad students the rest of the year.</p></div></div>
+<div><b class="n">2</b><div><h3>Community impact</h3><ul><li>Industry outreach for the research symposium and career fair: contacting companies, pitching the event, following up until they said yes.</li><li>Sponsor pursuit, so the symposium is funded and students present for free.</li><li>A research workshop series and the CERS flyers that bring students in.</li><li>Teaching three EMCH 316 lab sections and the EMCH 315 students before them: engineers who now trust their own measurements.</li></ul></div></div>
+<div><b class="n">3</b><div><h3>How Penn State answered</h3><p>A Student Leader Scholarship, chosen from student leaders across the whole university, not only engineering. For a first-year international PhD student who arrived in August 2025, it is the clearest sign yet that the work outside the lab counted too.</p></div></div>
+</div>
+</div>
+<div class="awphoto">
+<img src="egsc.jpg" alt="EGSC 2026–2027 committee poster, Penn State, with Ehsanul Azim as CERS Co-Chair, Industry Relations">
+<div><p><b>The team.</b> The Engineering Graduate Student Council's 2026–27 committee. I sit at bottom right as CERS Co-Chair, Industry Relations, next to the Event Planning co-chair and the CERS Chair.</p><p>Everything in the award above was done with these people. The scholarship has my name on it; the work has eleven.</p></div>
+</div>
+</div></section>
 <section class="band pubs" id="pubs"><div class="wrap">
 <h2>Publications this year</h2>
 <ol>
@@ -244,10 +292,9 @@ blockquote{margin:0 0 14px;padding:18px 22px;border:2px solid var(--org);border-
 <div class="two">
 <div>
 <h2 style="font-size:28px">Outside the research</h2>
-<img class="photo" src="egsc.jpg" alt="EGSC 2026–2027 committee poster, Penn State, with Ehsanul Azim as CERS Co-Chair, Industry Relations">
 <ul>
 <li><b>Teaching.</b> TA for EMCH 315 in spring. In fall, leading EMCH 316 lab sections and grading their reports, so students learn to trust their own data.</li>
-<li><b>Leadership.</b> Elected CERS Co-Chair for Industry Relations on Penn State's Engineering Graduate Student Council for 2026–27. In December that work earned a Penn State Student Leader Scholarship, awarded by Student Affairs for contributions to the campus community.</li>
+<li><b>Leadership.</b> Elected CERS Co-Chair for Industry Relations on Penn State's Engineering Graduate Student Council for 2026–27. Recognised with a Student Leader Scholarship in December (see Recognition).</li>
 <li><b>Reviewing.</b> Journal reviewer for <i>Progress in Additive Manufacturing</i>.</li>
 <li><b>Classes.</b> Solid mechanics, math methods and the ESM seminar. My solid mechanics project asked: can an AI solve elasticity while violating physics?</li>
 </ul>
