@@ -200,9 +200,9 @@ video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2p
 .imp p{margin:0;font-size:15px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:28px}
 .nums div{background:var(--bg);padding:20px;border:2px solid var(--blue);border-radius:14px;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
-.nums div:nth-child(2),.nums div:nth-child(5){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
+.nums div:nth-child(2){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
 .nums b{display:block;font-family:Archivo;font-size:clamp(36px,4.5vw,52px);line-height:1;color:var(--blue)}
-.nums div:nth-child(2) b,.nums div:nth-child(5) b{color:var(--org)}
+.nums div:nth-child(2) b{color:var(--org)}
 .nums span{display:block;margin-top:8px;font-size:14.5px}
 </style>
 <section class="band" id="impact" style="background:var(--panel)"><div class="wrap">
@@ -219,7 +219,6 @@ video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2p
 <div><b>10</b><span>research problems written up and set aside before this one</span></div>
 <div><b>5</b><span>cross-section shapes compared at equal area</span></div>
 <div><b>0.2%</b><span>error of my first finite element code on the full superelastic loop of a round bar</span></div>
-<div><b>$1,000</b><span>Penn State Student Leader Scholarship, December 2026, for the EGSC work</span></div>
 <div><b>0</b><span>training data points. The physics is the data.</span></div>
 </div>
 </div></section>
@@ -265,8 +264,7 @@ blockquote{margin:0 0 14px;padding:18px 22px;border:2px solid var(--org);border-
 <div class="medal">
 <span class="stamp"></span>
 <svg class="ribbon" viewBox="0 0 84 84" aria-hidden="true"><path d="M26 4 L42 30 L58 4 L68 4 L46 40 L38 40 L16 4 Z" fill="var(--blue)"/><circle cx="42" cy="56" r="24" fill="var(--org)"/><circle cx="42" cy="56" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M42 44 l3.6 7.3 8 1.2 -5.8 5.6 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.6 8 -1.2 z" fill="#fff"/></svg>
-<div class="amt">$1,000</div>
-<h3>Student Leader Scholarship</h3>
+<h3 style="font-size:clamp(28px,3.2vw,40px);color:var(--org)">Student Leader Scholarship</h3>
 <div class="by">Penn State Student Affairs · Student Engagement Programs · December 15, 2026</div>
 <p>Awarded by the Student Leader Scholarship Committee, which weighed my contributions to my organisation and to the Penn State community. Funded by alumni and friends of the University who want to make a difference for students.</p>
 <blockquote>Selected for contributions to the Engineering Graduate Student Council and the Penn State community.</blockquote>
@@ -370,7 +368,7 @@ const chapters=[
 {w:"December 3–4",t:"Back to fundamentals",x:"One topic only, fully computational. Modeling the stress-induced martensitic transformation itself, with the network as the solver and finite elements as the referee.",p:"Elastic unloading."},
 {w:"December 5",t:"The question",x:"How does cross-section shape control stress-induced martensitic transformation in NiTi bars under torsion? My first MATLAB finite element code matched the exact circular bar loop within 0.2%.",p:"Reverse transformation. The strain comes back."},
 {w:"December 10",t:"Back at zero, but different",x:"A thesis outline, a three-page problem statement and four testable hypotheses. Same person as January, with one clear question and a lot of energy absorbed.",p:"Loop closed. The energy absorbed is what I learned."},
-{w:"December 15",t:"A letter from Student Affairs",x:"Selected for the Penn State Student Leader Scholarship, $1,000, for the Engineering Graduate Student Council work: career fair outreach, sponsors, workshops. The year's leadership thread paid back in the same month the research thread settled.",p:"Loop closed. Then a letter arrived."}];
+{w:"December 15",t:"A letter from Student Affairs",x:"Selected for the Penn State Student Leader Scholarship for the Engineering Graduate Student Council work: career fair outreach, sponsors, workshops. The year's leadership thread paid back in the same month the research thread settled.",p:"Loop closed. Then a letter arrived."}];
 const graves=[
 ["Aug–Sep","Which damage variable governs fatigue?","Dissipated vs stored energy. Needed a cycle-to-failure dataset we would have to generate ourselves."],
 ["Sep","DIC meets machine learning","Full-field strain and temperature to identify SMA constitutive models."],
