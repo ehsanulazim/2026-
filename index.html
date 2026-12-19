@@ -200,9 +200,9 @@ video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2p
 .imp p{margin:0;font-size:15px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:28px}
 .nums div{background:var(--bg);padding:20px;border:2px solid var(--blue);border-radius:14px;box-shadow:0 2px 10px color-mix(in srgb,var(--blue) 18%,transparent)}
-.nums div:nth-child(2){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
+.nums div:nth-child(2),.nums div:nth-child(5){border-color:var(--org);box-shadow:0 2px 12px color-mix(in srgb,var(--org) 30%,transparent)}
 .nums b{display:block;font-family:Archivo;font-size:clamp(36px,4.5vw,52px);line-height:1;color:var(--blue)}
-.nums div:nth-child(2) b{color:var(--org)}
+.nums div:nth-child(2) b,.nums div:nth-child(5) b{color:var(--org)}
 .nums span{display:block;margin-top:8px;font-size:14.5px}
 </style>
 <section class="band" id="impact" style="background:var(--panel)"><div class="wrap">
@@ -219,6 +219,7 @@ video{width:100%;border-radius:14px;border:2px solid var(--blue);box-shadow:0 2p
 <div><b>10</b><span>research problems written up and set aside before this one</span></div>
 <div><b>5</b><span>cross-section shapes compared at equal area</span></div>
 <div><b>0.2%</b><span>error of my first finite element code on the full superelastic loop of a round bar</span></div>
+<div><b>$1,000</b><span>Penn State Student Leader Scholarship, December 2026, for the EGSC work</span></div>
 <div><b>0</b><span>training data points. The physics is the data.</span></div>
 </div>
 </div></section>
@@ -246,7 +247,7 @@ blockquote{margin:0 0 14px;padding:18px 22px;border:2px solid var(--org);border-
 <img class="photo" src="egsc.jpg" alt="EGSC 2026–2027 committee poster, Penn State, with Ehsanul Azim as CERS Co-Chair, Industry Relations">
 <ul>
 <li><b>Teaching.</b> TA for EMCH 315 in spring. In fall, leading EMCH 316 lab sections and grading their reports, so students learn to trust their own data.</li>
-<li><b>Leadership.</b> Elected CERS Co-Chair for Industry Relations on Penn State's Engineering Graduate Student Council for 2026–27.</li>
+<li><b>Leadership.</b> Elected CERS Co-Chair for Industry Relations on Penn State's Engineering Graduate Student Council for 2026–27. In December that work earned a Penn State Student Leader Scholarship, awarded by Student Affairs for contributions to the campus community.</li>
 <li><b>Reviewing.</b> Journal reviewer for <i>Progress in Additive Manufacturing</i>.</li>
 <li><b>Classes.</b> Solid mechanics, math methods and the ESM seminar. My solid mechanics project asked: can an AI solve elasticity while violating physics?</li>
 </ul>
@@ -321,7 +322,8 @@ const chapters=[
 {w:"Early December",t:"Too big. Let it go.",x:"The actuator plan needed experiments my lab cannot run and read more like a company roadmap than a science question. I set it aside.",p:"Peak load. Time to unload."},
 {w:"December 3–4",t:"Back to fundamentals",x:"One topic only, fully computational. Modeling the stress-induced martensitic transformation itself, with the network as the solver and finite elements as the referee.",p:"Elastic unloading."},
 {w:"December 5",t:"The question",x:"How does cross-section shape control stress-induced martensitic transformation in NiTi bars under torsion? My first MATLAB finite element code matched the exact circular bar loop within 0.2%.",p:"Reverse transformation. The strain comes back."},
-{w:"December 10",t:"Back at zero, but different",x:"A thesis outline, a three-page problem statement and four testable hypotheses. Same person as January, with one clear question and a lot of energy absorbed.",p:"Loop closed. The energy absorbed is what I learned."}];
+{w:"December 10",t:"Back at zero, but different",x:"A thesis outline, a three-page problem statement and four testable hypotheses. Same person as January, with one clear question and a lot of energy absorbed.",p:"Loop closed. The energy absorbed is what I learned."},
+{w:"December 15",t:"A letter from Student Affairs",x:"Selected for the Penn State Student Leader Scholarship, $1,000, for the Engineering Graduate Student Council work: career fair outreach, sponsors, workshops. The year's leadership thread paid back in the same month the research thread settled.",p:"Loop closed. Then a letter arrived."}];
 const graves=[
 ["Aug–Sep","Which damage variable governs fatigue?","Dissipated vs stored energy. Needed a cycle-to-failure dataset we would have to generate ourselves."],
 ["Sep","DIC meets machine learning","Full-field strain and temperature to identify SMA constitutive models."],
@@ -338,7 +340,7 @@ document.getElementById('graves').innerHTML=graves.map((g,i)=>`<div class="grave
 const P=[[0,0],[.22,.52],[.3,.6],[.86,.72],[1,.86],[.9,.62],[.78,.36],[.7,.3],[.22,.2],[.12,.17],[0,0]];
 const seg=[];let L=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);L+=d}
 const at=f=>{let r=f*L;for(let i=0;i<seg.length;i++){if(r<=seg[i]){const k=r/seg[i];return[P[i][0]+k*(P[i+1][0]-P[i][0]),P[i][1]+k*(P[i+1][1]-P[i][1])]}r-=seg[i]}return P[P.length-1]};
-const fr=[.12,.22,.3,.4,.52,.62,.7,.78,.86,.96];
+const fr=[.12,.22,.3,.4,.52,.62,.7,.78,.86,.93,.985];
 let cur=chapters.length-1;
 const lf=document.getElementById('loopFig');
 const drawLoop=()=>{const W=lf.clientWidth,H=lf.clientHeight,sm=W<520,m={l:sm?44:64,r:28,t:30,b:sm?56:62},iw=W-m.l-m.r,ih=H-m.t-m.b;
